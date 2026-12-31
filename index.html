@@ -927,6 +927,8 @@ footer{border-top:1px solid var(--line);padding:46px 0 136px;color:var(--mut2);f
     <form id="demoForm" class="rv" style="--d:.12s">
       <label>Your name<input name="name" required autocomplete="name" placeholder="e.g. Rajesh Kumar"></label>
       <label>Factory / company<input name="company" required autocomplete="organization" placeholder="e.g. Kumar Knitwears, Ludhiana"></label>
+      <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" placeholder="e.g. 98XXXXXXXX"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@company.in"></label>
       <label>Team size
         <select name="size">
           <option>20–50 workers</option><option>51–150 workers</option>
@@ -3289,12 +3291,20 @@ if(reduced){
 document.getElementById('demoForm').addEventListener('submit',function(e){
   e.preventDefault();
   var d=new FormData(e.target);
+  var q=new URLSearchParams(location.search);
+  var src=q.get('utm_source')||document.referrer||'direct';
   var body='Hi UnifyEdge team,\n\nI would like a 15-minute UTMS demo on our own costing and machine data.\n\n'
-    +'Name: '+d.get('name')+'\nFactory / company: '+d.get('company')+'\nTeam size: '+d.get('size')
-    +'\nBiggest headache: '+(d.get('pain')||'—')+'\n\nPlease suggest a time.';
+    +'Name: '+d.get('name')+'\nFactory / company: '+d.get('company')
+    +'\nPhone / WhatsApp: '+(d.get('phone')||'—')+'\nEmail: '+(d.get('email')||'—')
+    +'\nTeam size: '+d.get('size')
+    +'\nBiggest headache: '+(d.get('pain')||'—')
+    +'\nSource: '+src+(q.get('utm_campaign')?' / '+q.get('utm_campaign'):'')
+    +'\n\nPlease suggest a time.';
   location.href='mailto:sales@unifyedge.in?subject='+encodeURIComponent('UTMS demo request — '+d.get('company'))
     +'&body='+encodeURIComponent(body);
 });
 </script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
